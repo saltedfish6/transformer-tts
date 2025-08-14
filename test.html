@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <button id="btn">按钮</button>
+    <button id="rmBtn">移除事件</button>
+    <script>
+      const btn = document.getElementById("btn");
+      // 订阅发布者模式
+      rmBtn.addEventListener("click", function () {
+        btn.removeEventListener("click",callbackB);
+      });
+
+    //   btn.addEventListener("click", function () {
+    //     alert("确定取关吗");
+    //   });
+    const callbackA=()=>{
+      console.log(event);
+      alert("确定取关吗");
+    }
+    const callbackB=()=>{
+      console.log(event);
+      alert("不要点我");
+    }
+      btn.addEventListener('click',callbackA)
+      btn.addEventListener('click',callbackB)
+  
+    </script>
+  </body>
+</html>
